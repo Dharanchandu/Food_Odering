@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Order - Food Delivery</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background: #000;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: #fff;
+    }
+
+    .container {
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(90deg, #000 40%, #111);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .header {
+        background: #e74c3c;
+        color: white;
+        text-align: center;
+        padding: 25px 0;
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+
+    .content {
+        flex: 1;
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+    }
+
+    .step {
+        flex: 0 0 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        scroll-snap-align: start;
+        padding: 40px;
+        flex-direction: column;
+        background: #000;
+        border-right: 2px solid #111;
+    }
+
+    .step-number {
+        background: #e74c3c;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+
+    .step-content {
+        text-align: center;
+        background: #1a1a1a;
+        padding: 25px;
+        border-radius: 15px;
+        max-width: 500px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.05);
+    }
+
+    .step-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .step-content h3 {
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+        color: #fff;
+    }
+
+    .step-content p {
+        color: #aaa;
+        line-height: 1.6;
+    }
+
+    .demo-button {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    .demo-button:hover {
+        background: #45a049;
+        transform: translateY(-3px);
+    }
+
+    .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #333;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        z-index: 1000;
+        animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Scrollbar styling for better look */
+    .content::-webkit-scrollbar {
+        height: 10px;
+    }
+
+    .content::-webkit-scrollbar-thumb {
+        background: #e74c3c;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>How to Order</h1>
+            <p>Swipe → or scroll right to see the steps</p>
+        </div>
+
+        <div class="content">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-icon">🍔</div>
+                    <h3>Browse Menu</h3>
+                    <p>Explore our wide variety of delicious food options. Use categories or search to find your favorites.</p>
+                    <button class="demo-button" onclick="showNotification('Menu browsing started!')">Browse Menu</button>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-icon">🛒</div>
+                    <h3>Add to Cart</h3>
+                    <p>Select your items, customize them to your liking, and add them to your cart.</p>
+                    <button class="demo-button" onclick="showNotification('Item added to cart!')">Add Sample Item</button>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-icon">📍</div>
+                    <h3>Enter Delivery Details</h3>
+                    <p>Provide your delivery address and any special instructions for the driver.</p>
+                    <button class="demo-button" onclick="showNotification('Delivery form opened!')">Enter Address</button>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-icon">💳</div>
+                    <h3>Complete Payment</h3>
+                    <p>Choose your preferred payment method and complete the secure checkout process.</p>
+                    <button class="demo-button" onclick="showNotification('Payment options loaded!')">Pay Now</button>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-icon">🎉</div>
+                    <h3>Enjoy Your Meal!</h3>
+                    <p>Track your order in real-time and get ready to enjoy your delicious food.</p>
+                    <button class="demo-button" onclick="showNotification('Order placed successfully!')">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
+}
+</script>
+</body>
+</html>

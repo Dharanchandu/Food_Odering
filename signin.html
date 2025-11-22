@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grill N Chill - Sign In to your account">
+    <title>Grill N Chill | Sign In</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #000000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #e74c3c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: #e74c3c;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #e74c3c;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Container */
+        .auth-container {
+            display: flex;
+            min-height: calc(100vh - 90px);
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .auth-card {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .auth-header p {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #ddd;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+        }
+
+        .forgot-password {
+            color: #e74c3c;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: #ff6b6b;
+            text-decoration: underline;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            color: #fff;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            margin-bottom: 25px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.6);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: #aaa;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            padding: 0 15px;
+            font-size: 14px;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .social-btn.facebook:hover {
+            background: #3b5998;
+            border-color: #3b5998;
+        }
+
+        .social-btn.google:hover {
+            background: #dd4b39;
+            border-color: #dd4b39;
+        }
+
+        .social-btn.twitter:hover {
+            background: #1da1f2;
+            border-color: #1da1f2;
+        }
+
+        .auth-footer {
+            text-align: center;
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .auth-footer a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .auth-footer a:hover {
+            color: #ff6b6b;
+            text-decoration: underline;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            margin-right: 10px;
+            color: #e74c3c;
+            font-size: 20px;
+        }
+
+        .toast.error {
+            border-left-color: #e74c3c;
+        }
+
+        .toast.error i {
+            color: #e74c3c;
+        }
+
+        .toast.success {
+            border-left-color: #2ecc71;
+        }
+
+        .toast.success i {
+            color: #2ecc71;
+        }
+
+        .toast.info {
+            border-left-color: #3498db;
+        }
+
+        .toast.info i {
+            color: #3498db;
+        }
+
+        /* Social Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #fff;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-body p {
+            color: #ddd;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .auth-card {
+                padding: 30px 20px;
+            }
+            
+            .auth-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fas fa-fire-alt"></i>
+            Grill N Chill
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="signin.html">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account to continue</p>
+            </div>
+            
+            <form id="signinForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="forgot-password.html" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            
+            <div class="divider">
+                <span>or sign in with</span>
+            </div>
+            
+            <div class="social-login">
+                <button class="social-btn facebook" data-platform="Facebook"><i class="fab fa-facebook-f"></i></button>
+                <button class="social-btn google" data-platform="Google"><i class="fab fa-google"></i></button>
+                <button class="social-btn twitter" data-platform="Twitter"><i class="fab fa-twitter"></i></button>
+            </div>
+            
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Sign in successful!</span>
+    </div>
+
+    <!-- Social Login Modal -->
+    <div class="modal" id="socialModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Social Sign In</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">This feature is not implemented in this demo. In a real application, you would be redirected to the social media platform to authenticate.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modalCancel">Cancel</button>
+                <button class="btn-primary" id="modalContinue">Continue with Demo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const signinForm = document.getElementById('signinForm');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const socialModal = document.getElementById('socialModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const closeModal = document.getElementById('closeModal');
+        const modalCancel = document.getElementById('modalCancel');
+        const modalContinue = document.getElementById('modalContinue');
+        let currentPlatform = '';
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const isLoggedIn = localStorage.getItem('userLoggedIn');
+            if (isLoggedIn === 'true') {
+                // Redirect to profile if already logged in
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Check if there's a pending cart action
+            const pendingAction = localStorage.getItem('pendingCartAction');
+            if (pendingAction) {
+                const action = JSON.parse(pendingAction);
+                document.querySelector('.auth-header h1').textContent = 'Sign In to Continue';
+                document.querySelector('.auth-header p').textContent = `Please sign in to add ${action.itemName} to your cart`;
+            }
+            
+            // Sign In Form Submission
+            signinForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const remember = document.getElementById('remember').checked;
+                
+                // Get registered users from localStorage
+                const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+                
+                // Check if email exists
+                const userWithEmail = registeredUsers.find(u => u.email === email);
+                
+                if (!userWithEmail) {
+                    // Email not found
+                    showToast('User not registered. Please sign up first.', 'error');
+                    return;
+                }
+                
+                // Check if password matches
+                if (userWithEmail.password !== password) {
+                    // Password doesn't match
+                    showToast('Incorrect password. Please try again.', 'error');
+                    return;
+                }
+                
+                // Email and password match
+                // Store user session
+                localStorage.setItem('userLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', userWithEmail.firstName + ' ' + userWithEmail.lastName);
+                
+                // Show success message
+                showToast('Sign in successful!', 'success');
+                
+                // Handle pending cart action if exists
+                setTimeout(() => {
+                    handlePendingCartAction();
+                }, 1000);
+            });
+            
+            // Social Login Buttons
+            const socialButtons = document.querySelectorAll('.social-btn');
+            socialButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    currentPlatform = this.getAttribute('data-platform');
+                    showSocialModal(currentPlatform);
+                });
+            });
+            
+            // Modal event listeners
+            closeModal.addEventListener('click', hideSocialModal);
+            modalCancel.addEventListener('click', hideSocialModal);
+            modalContinue.addEventListener('click', function() {
+                hideSocialModal();
+                simulateSocialLogin(currentPlatform);
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === socialModal) {
+                    hideSocialModal();
+                }
+            });
+        });
+        
+        // Show social login modal
+        function showSocialModal(platform) {
+            modalTitle.textContent = `Sign In with ${platform}`;
+            modalMessage.textContent = `This demo doesn't connect to actual ${platform} accounts. In a real application, you would be redirected to ${platform} to authenticate your account. Would you like to continue with the demo simulation?`;
+            socialModal.style.display = 'flex';
+        }
+        
+        // Hide social login modal
+        function hideSocialModal() {
+            socialModal.style.display = 'none';
+        }
+        
+        // Simulate social login
+        function simulateSocialLogin(platform) {
+            showToast(`Connecting to ${platform}...`, 'info');
+            
+            setTimeout(() => {
+                // Store user session
+                localStorage.setItem('userLoggedIn', 'true');
+                localStorage.setItem('loginMethod', platform);
+                localStorage.setItem('userName', `${platform} User`);
+                localStorage.setItem('userEmail', `demo@${platform.toLowerCase()}.com`);
+                
+                showToast(`Signed in with ${platform}!`, 'success');
+                
+                // Handle pending cart action if exists
+                setTimeout(() => {
+                    handlePendingCartAction();
+                }, 1500);
+            }, 1500);
+        }
+        
+        // Handle pending cart action after login
+        function handlePendingCartAction() {
+            const pendingAction = localStorage.getItem('pendingCartAction');
+            
+            if (pendingAction) {
+                const action = JSON.parse(pendingAction);
+                
+                // Add item to cart
+                addToCart(action.itemId, action.itemName, action.itemPrice);
+                
+                // Clear pending action
+                localStorage.removeItem('pendingCartAction');
+                
+                // Show success message
+                showToast(`${action.itemName} added to your cart!`, 'success');
+                
+                // Redirect back to the previous page
+                setTimeout(() => {
+                    window.location.href = action.returnUrl || 'menu.html';
+                }, 1500);
+            } else {
+                // No pending action, redirect to profile
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Add item to cart
+        function addToCart(itemId, itemName, itemPrice) {
+            // Get existing cart or create new one
+            let cart = JSON.parse(localStorage.getItem('grillnchill_cart')) || [];
+            
+            // Check if item already exists in cart
+            const existingItem = cart.find(item => item.id === itemId);
+            
+            if (existingItem) {
+                // Increment quantity if already exists
+                existingItem.quantity += 1;
+            } else {
+                // Add new item to cart
+                cart.push({
+                    id: itemId,
+                    name: itemName,
+                    price: itemPrice,
+                    quantity: 1
+                });
+            }
+            
+            // Save updated cart
+            localStorage.setItem('grillnchill_cart', JSON.stringify(cart));
+        }
+        
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            
+            // Reset classes
+            toast.classList.remove('success', 'error', 'info');
+            
+            // Add appropriate class
+            if (type === 'error') {
+                toast.classList.add('error');
+                toast.querySelector('i').className = 'fas fa-exclamation-circle';
+            } else if (type === 'info') {
+                toast.classList.add('info');
+                toast.querySelector('i').className = 'fas fa-info-circle';
+            } else {
+                toast.classList.add('success');
+                toast.querySelector('i').className = 'fas fa-check-circle';
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

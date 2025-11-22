@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed Orders | Grill N Chill</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #e74c3c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #e74c3c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            bottom: -15px;
+            left: 20%;
+            border-radius: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #ddd;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: rgba(0, 0, 0, 0.3);
+            color: #ddd;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border-color: #e74c3c;
+        }
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .order-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .order-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+            border-radius: 15px 0 0 15px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .order-id {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .order-status {
+            background: #000000;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .order-date {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .order-items {
+            margin-bottom: 20px;
+        }
+
+        .order-items h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+
+        .item-list {
+            list-style: none;
+        }
+
+        .item-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            color: #ddd;
+        }
+
+        .item-quantity {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .order-amount {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .order-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+            margin-right: 10px;
+        }
+
+        .rating-stars i {
+            color: #f1c40f;
+            font-size: 16px;
+        }
+
+        .rating-text {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: transparent;
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .action-btn:hover {
+            background: rgba(231, 76, 60, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.primary {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: #c0392b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #aaa;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: rgba(231, 76, 60, 0.3);
+        }
+
+        .empty-state p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            margin-right: 10px;
+            color: #e74c3c;
+            font-size: 20px;
+        }
+
+        footer {
+            background: #000000;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p {
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #e74c3c;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #fff;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .container {
+                padding: 0 15px;
+                margin: 20px auto;
+            }
+
+            .orders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fas fa-utensils"></i> Grill N Chill
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="orders.html">My Orders</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Container -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Completed Orders</h1>
+            <p class="page-subtitle">Your successfully delivered orders</p>
+        </div>
+
+        <div class="filter-options">
+            <button class="filter-btn active">All Orders</button>
+            <button class="filter-btn">This Week</button>
+            <button class="filter-btn">This Month</button>
+            <button class="filter-btn">Last 3 Months</button>
+        </div>
+
+        <div class="orders-grid" id="ordersGrid">
+            <!-- Order 1 -->
+            <div class="order-card">
+                <div class="order-header">
+                    <div class="order-id">Order #GN238712</div>
+                    <div class="order-status">Delivered</div>
+                </div>
+                <div class="order-date">Delivered on November 15, 2023 at 7:25 PM</div>
+                <div class="order-items">
+                    <h3>Order Items</h3>
+                    <ul class="item-list">
+                        <li>
+                            <div>
+                                <span class="item-name">Crispy Fried Chicken</span>
+                                <span class="item-quantity">x1</span>
+                            </div>
+                            <span>₹349</span>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="item-name">Family Pizza</span>
+                                <span class="item-quantity">x1</span>
+                            </div>
+                            <span>₹399</span>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="item-name">Garlic Bread</span>
+                                <span class="item-quantity">x1</span>
+                            </div>
+                            <span>₹101</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-amount">₹849</div>
+                <div class="order-rating">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="rating-text">Excellent</div>
+                </div>
+                <div class="order-actions">
+                    <button class="action-btn primary" onclick="reorderOrder('GN238712')">Reorder</button>
+                    <button class="action-btn" onclick="viewInvoice('GN238712')">View Invoice</button>
+                </div>
+            </div>
+
+            <!-- Order 2 -->
+            <div class="order-card">
+                <div class="order-header">
+                    <div class="order-id">Order #GN238654</div>
+                    <div class="order-status">Delivered</div>
+                </div>
+                <div class="order-date">Delivered on November 12, 2023 at 8:10 PM</div>
+                <div class="order-items">
+                    <h3>Order Items</h3>
+                    <ul class="item-list">
+                        <li>
+                            <div>
+                                <span class="item-name">Veg Biryani</span>
+                                <span class="item-quantity">x1</span>
+                            </div>
+                            <span>₹299</span>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="item-name">Paneer Butter Masala</span>
+                                <span class="item-quantity">x1</span>
+                            </div>
+                            <span>₹249</span>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="item-name">Naan</span>
+                                <span class="item-quantity">x2</span>
+                            </div>
+                            <span>₹60</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-amount">₹608</div>
+                <div class="order-rating">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="rating-text">Good</div>
+                </div>
+                <div class="order-actions">
+                    <button class="action-btn primary" onclick="reorderOrder('GN238654')">Reorder</button>
+                    <button class="action-btn" onclick="viewInvoice('GN238654')">View Invoice</button>
+                </div>
+            </div>
+
+            <!-- Order 3 -->
+            <div class="order-card">
+                <div class="order-header">
+                    <div class="order-id">Order #GN238543</div>
+                    <div class="order-status">Delivered</div>
+                </div>
+                <div class="order-date">Delivered on November 8, 2023 at 1:45 PM</div>
+                <div class="order-items">
+                    <h3>Order Items</h3>
+                    <ul class="item-list">
+                        <li>
+                            <div>
+                                <span class="item-name">Club Sandwich</span>
+                                <span class="item-quantity">x1</span>
+                            </div>
+                            <span>₹199</span>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="item-name">French Fries</span>
+                                <span class="item-quantity">x1</span>
+                            </div>
+                            <span>₹99</span>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="item-name">Fresh Juice</span>
+                                <span class="item-quantity">x1</span>
+                            </div>
+                            <span>₹89</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-amount">₹387</div>
+                <div class="order-rating">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="rating-text">Excellent</div>
+                </div>
+                <div class="order-actions">
+                    <button class="action-btn primary" onclick="reorderOrder('GN238543')">Reorder</button>
+                    <button class="action-btn" onclick="viewInvoice('GN238543')">View Invoice</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="fas fa-check-circle"></i>
+            <p>No completed orders</p>
+            <a href="index.html" class="action-btn primary">Order Now</a>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed successfully!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Grill N Chill</h3>
+                    <p>Fresh. Flavorful. Served with Love.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="orders.html">My Orders</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Food Street, Amaravathi</li>
+                        <li><i class="fas fa-phone"></i> +91 9550143924</li>
+                        <li><i class="fas fa-envelope"></i> info@grillnchill.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Grill N Chill. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Reorder order
+        function reorderOrder(orderId) {
+            showToast(`Adding items from order ${orderId} to cart...`);
+            
+            // In a real application, this would add the order items to cart
+            // For demo purposes, we'll show a message and redirect after a delay
+            setTimeout(() => {
+                showToast('Items added to cart! Redirecting to checkout...');
+                setTimeout(() => {
+                    window.location.href = 'checkout.html';
+                }, 1500);
+            }, 1500);
+        }
+
+        // View invoice
+        function viewInvoice(orderId) {
+            showToast(`Opening invoice for order ${orderId}...`);
+            
+            // In a real application, this would open the invoice
+            setTimeout(() => {
+                showToast('Invoice opened successfully!');
+            }, 1500);
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Show filter message
+                showToast(`Filtering orders: ${this.textContent}`);
+            });
+        });
+    </script>
+</body>
+</html>

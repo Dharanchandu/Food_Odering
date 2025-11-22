@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery - Payment Methods</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .payments-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .method-card {
+            flex: 1;
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .method-card:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .method-card.active {
+            background: rgba(255,255,255,0.4);
+            border: 2px solid white;
+        }
+        
+        .payment-form {
+            margin-top: 25px;
+        }
+        
+        .form-panel {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .form-panel input, .form-panel select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+        
+        .card-details {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .card-details input {
+            flex: 1;
+        }
+        
+        #process-payment {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        #process-payment:hover {
+            background: #45a049;
+        }
+        
+        .order-summary {
+            margin-top: 25px;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-item.total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💳 Payment Methods</h1>
+        
+        <div class="payments-section">
+            <h2>Payment Method</h2>
+            <div class="payment-methods">
+                <div class="method-card" data-method="card">
+                    <div class="icon">💳</div>
+                    <h3>Credit/Debit Card</h3>
+                </div>
+                <div class="method-card" data-method="wallet">
+                    <div class="icon">📱</div>
+                    <h3>Digital Wallet</h3>
+                </div>
+                <div class="method-card" data-method="cod">
+                    <div class="icon">💵</div>
+                    <h3>Cash on Delivery</h3>
+                </div>
+            </div>
+            
+            <div class="payment-form">
+                <div id="card-form" class="form-panel">
+                    <input type="text" placeholder="Card Number">
+                    <div class="card-details">
+                        <input type="text" placeholder="MM/YY">
+                        <input type="text" placeholder="CVV">
+                    </div>
+                    <input type="text" placeholder="Cardholder Name">
+                </div>
+                
+                <div id="wallet-form" class="form-panel hidden">
+                    <select>
+                        <option>Select Wallet</option>
+                        <option>PayPal</option>
+                        <option>Apple Pay</option>
+                        <option>Google Pay</option>
+                    </select>
+                    <button>Connect Wallet</button>
+                </div>
+                
+                <div id="cod-form" class="form-panel hidden">
+                    <p>Pay with cash when your order arrives</p>
+                </div>
+                
+                <button id="process-payment">Process Payment</button>
+            </div>
+            
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-item">
+                    <span>Subtotal</span>
+                    <span>$24.99</span>
+                </div>
+                <div class="summary-item">
+                    <span>Delivery</span>
+                    <span id="delivery-fee">$0.00</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total</span>
+                    <span id="total-amount">$24.99</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const paymentMethods = document.querySelectorAll('.method-card');
+            const formPanels = {
+                card: document.getElementById('card-form'),
+                wallet: document.getElementById('wallet-form'),
+                cod: document.getElementById('cod-form')
+            };
+            
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', () => {
+                    paymentMethods.forEach(m => m.classList.remove('active'));
+                    method.classList.add('active');
+                    
+                    // Show corresponding form
+                    Object.values(formPanels).forEach(panel => panel.classList.add('hidden'));
+                    formPanels[method.dataset.method].classList.remove('hidden');
+                });
+            });
+            
+            document.getElementById('process-payment').addEventListener('click', () => {
+                const selectedMethod = document.querySelector('.method-card.active');
+                if (!selectedMethod) {
+                    showNotification('Please select a payment method');
+                    return;
+                }
+                
+                showNotification(`Payment processed using ${selectedMethod.querySelector('h3').textContent}`);
+            });
+            
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

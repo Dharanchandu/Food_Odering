@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Issues - Grill N Chill</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #e74c3c;
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+
+        /* Main Container */
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(231, 76, 60, 0.2);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 25px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Issue Categories */
+        .issue-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+            border-color: rgba(231, 76, 60, 0.5);
+        }
+
+        .category-card.active {
+            border: 2px solid #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #e74c3c;
+        }
+
+        .category-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .category-card p {
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        /* Solutions Section */
+        .solutions-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .solutions-section.active {
+            display: block;
+        }
+
+        .solutions-section h3 {
+            color: #e74c3c;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .solution-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .solution-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .solution-icon {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .solution-content h4 {
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .solution-content p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Payment Form */
+        .payment-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .payment-form h3 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-form p {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #ddd;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Contact Support */
+        .contact-support {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-support h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .contact-support p {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            text-align: center;
+            border-top: 1px solid rgba(231, 76, 60, 0.3);
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e74c3c;
+        }
+
+        .footer-text {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .issue-categories {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fas fa-utensils"></i> Grill N Chill
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="orders.html">My Orders</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-credit-card"></i> Payment Issues</h1>
+            <p>Get help with payment problems</p>
+        </div>
+        
+        <div class="content">
+            <div class="issue-categories">
+                <div class="category-card" onclick="showSolutions('card')">
+                    <div class="category-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Card Issues</h3>
+                    <p>Declined, expired cards</p>
+                </div>
+                
+                <div class="category-card" onclick="showSolutions('refund')">
+                    <div class="category-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Refund Issues</h3>
+                    <p>Delayed, missing refunds</p>
+                </div>
+                
+                <div class="category-card" onclick="showSolutions('wallet')">
+                    <div class="category-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Digital Wallet</h3>
+                    <p>PayPal, Apple Pay issues</p>
+                </div>
+                
+                <div class="category-card" onclick="showSolutions('other')">
+                    <div class="category-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>Other Issues</h3>
+                    <p>Unrecognized charges</p>
+                </div>
+            </div>
+            
+            <div class="solutions-section" id="solutions-section">
+                <h3><i class="fas fa-info-circle"></i> Select a category to see solutions</h3>
+            </div>
+            
+            <div class="payment-form">
+                <h3><i class="fas fa-headset"></i> Still Having Issues?</h3>
+                <p>Submit a support request and we'll help you resolve your payment problem as quickly as possible.</p>
+                <form onsubmit="submitSupportRequest(event)">
+                    <div class="form-group">
+                        <label for="issue-type">Issue Type</label>
+                        <select id="issue-type" required>
+                            <option value="">Select issue type</option>
+                            <option value="card-declined">Card Declined</option>
+                            <option value="refund-delayed">Refund Delayed</option>
+                            <option value="wallet-failed">Digital Wallet Failed</option>
+                            <option value="unauthorized">Unauthorized Charge</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="order-id">Order ID (if applicable)</label>
+                        <input type="text" id="order-id" placeholder="Enter order ID">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="issue-description">Describe Your Issue</label>
+                        <textarea id="issue-description" placeholder="Please provide details about your payment issue" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-paper-plane"></i> Submit Support Request
+                    </button>
+                </form>
+            </div>
+            
+            <div class="contact-support">
+                <h3><i class="fas fa-life-ring"></i> Need Immediate Help?</h3>
+                <p>Our support team is available 24/7 to assist you with payment issues. Don't hesitate to reach out!</p>
+                <div class="contact-buttons">
+                    <button class="contact-btn" onclick="showNotification('Connecting to live chat...', 'info')">
+                        <i class="fas fa-comments"></i> Live Chat
+                    </button>
+                    <button class="contact-btn" onclick="showNotification('Calling support...', 'info')">
+                        <i class="fas fa-phone"></i> Call Support
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="orders.html">My Orders</a>
+                <a href="contact.html">Contact</a>
+                <a href="help.html">Help</a>
+            </div>
+            <div class="footer-text">
+                &copy; 2023 Grill N Chill. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const solutions = {
+            card: {
+                title: "Card Payment Issues",
+                solutions: [
+                    {
+                        title: "Check Card Details",
+                        description: "Ensure your card number, expiration date, and CVV are entered correctly."
+                    },
+                    {
+                        title: "Verify Billing Address",
+                        description: "Make sure the billing address matches your card statement exactly."
+                    },
+                    {
+                        title: "Contact Your Bank",
+                        description: "Some banks block online transactions. Call your bank to authorize the payment."
+                    },
+                    {
+                        title: "Try Another Card",
+                        description: "If the issue persists, try using a different payment method."
+                    }
+                ]
+            },
+            refund: {
+                title: "Refund Issues",
+                solutions: [
+                    {
+                        title: "Check Refund Timeline",
+                        description: "Refunds typically take 3-5 business days to appear in your account."
+                    },
+                    {
+                        title: "Check Bank Statement",
+                        description: "Look for the refund in your recent transactions, not just current balance."
+                    },
+                    {
+                        title: "Contact Your Bank",
+                        description: "If you don't see the refund after 5 days, contact your bank."
+                    },
+                    {
+                        title: "Submit Refund Request",
+                        description: "If you haven't received a refund you were promised, submit a request."
+                    }
+                ]
+            },
+            wallet: {
+                title: "Digital Wallet Issues",
+                solutions: [
+                    {
+                        title: "Check Wallet Balance",
+                        description: "Ensure you have sufficient funds in your digital wallet."
+                    },
+                    {
+                        title: "Update App",
+                        description: "Make sure your digital wallet app is updated to the latest version."
+                    },
+                    {
+                        title: "Check Payment Settings",
+                        description: "Verify that your wallet is properly set up for online payments."
+                    },
+                    {
+                        title: "Try Alternative Method",
+                        description: "If wallet issues persist, try paying directly with a card instead."
+                    }
+                ]
+            },
+            other: {
+                title: "Other Payment Issues",
+                solutions: [
+                    {
+                        title: "Review Order History",
+                        description: "Check your order history to verify all charges are legitimate."
+                    },
+                    {
+                        title: "Check for Duplicate Orders",
+                        description: "Sometimes duplicate orders can cause multiple charges."
+                    },
+                    {
+                        title: "Update Payment Methods",
+                        description: "Remove old or expired payment methods from your account."
+                    },
+                    {
+                        title: "Contact Support",
+                        description: "For unrecognized charges, contact support immediately for assistance."
+                    }
+                ]
+            }
+        };
+        
+        function showSolutions(category) {
+            // Update active category
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Display solutions
+            const section = document.getElementById('solutions-section');
+            const data = solutions[category];
+            
+            let html = `<h3><i class="fas fa-lightbulb"></i> ${data.title}</h3>`;
+            data.solutions.forEach(solution => {
+                html += `
+                    <div class="solution-item">
+                        <div class="solution-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="solution-content">
+                            <h4>${solution.title}</h4>
+                            <p>${solution.description}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            section.innerHTML = html;
+            section.classList.add('active');
+        }
+        
+        function submitSupportRequest(event) {
+            event.preventDefault();
+            const issueType = document.getElementById('issue-type').value;
+            const orderId = document.getElementById('order-id').value;
+            const description = document.getElementById('issue-description').value;
+            
+            showNotification('Submitting support request...', 'info');
+            
+            // Simulate processing
+            setTimeout(() => {
+                showNotification('Support request submitted successfully! We\'ll contact you within 24 hours.', 'success');
+                document.querySelector('form').reset();
+            }, 2000);
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            
+            if (type === 'success') {
+                notification.classList.add('success');
+            }
+            
+            const icon = type === 'success' ? 'fas fa-check-circle' : 'fas fa-info-circle';
+            notification.innerHTML = `<i class="${icon}"></i> ${message}`;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

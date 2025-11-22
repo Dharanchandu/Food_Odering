@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grill N Chill - Fresh, flavorful food served with love. Explore our chef's picks and limited time offers.">
+    <title>Grill N Chill | Fresh. Flavorful. Served with Love.</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Offline Banner -->
+    <div class="offline-banner" id="offlineBanner">
+        <i class="fas fa-wifi-slash"></i> You're offline. Try again later.
+    </div>
+
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-utensils"></i> Grill N Chill
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                
+                <!-- Auth Links - Shown when not logged in -->
+                <li class="auth-links" id="authLinks">
+                    <a href="signin.html">
+                        <button class="login-btn">
+                            <div class="text">LOGIN</div>
+                            <div class="sign">
+                                <svg viewBox="0 0 512 512">
+                                    <path d="M217.9 105.9L340.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L217.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1L32 320c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM352 416l64 0c17.7 0 32-14.3 32-32l0-256c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c53 0 96 43 96 96l0 256c0 53-43 96-96 96l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"></path>
+                                </svg>
+                            </div>
+                        </button>
+                    </a>
+                </li>
+                
+                <!-- User Profile Section - Shown when logged in -->
+                <li class="user-section" id="userSection">
+                    <div class="user-profile">
+                        <span class="user-name" id="userNameDisplay">User</span>
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-toggle">☰</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                                <li><a href="My Orders.html"><i class="fas fa-shopping-bag"></i> My Orders</a></li>
+                                <li><a href="favorites.html" id="favoritesLink"><i class="fas fa-heart"></i> Favorites</a></li>
+                                <li><a href="wallet.html"><i class="fas fa-wallet"></i> Wallet / Coupons</a></li>
+                                <li class="divider"></li>
+                                <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                                <li><a href="Help.html"><i class="fas fa-question-circle"></i> Help</a></li>
+                                <li class="divider"></li>
+                                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content" data-aos="fade-up">
+        <div class="text-content">
+            <h1>Fresh. Flavorful. Served with Love.</h1>
+            <p class="description">
+                Welcome to Grill N Chill, where every dish is crafted with passion and authentic flavors. From sizzling starters to hearty main courses and mouth-watering desserts, we bring you food that feels like home – with a touch of magic.
+            </p>
+            <a href="#" class="btn" id="exploreMenuBtn">Explore Our Menu</a>
+        </div>
+        <div class="image-content">
+            <img src="Pizza-Photoroom.png" class="food-image" alt="Delicious Pizza">
+        </div>
+    </main>
+
+    <section id="featured" class="featured-meals" data-aos="fade-up">
+    <h2 class="section-title">Signature Flavors</h2>
+    <div class="meals-container">
+        <!-- Sushi Platter -->
+        <div class="meal-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="featured-label">Seafood Delight</div>
+            <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sushi Platter" class="meal-image">
+            <div class="meal-content">
+                <h3 class="meal-title">Sushi Platter</h3>
+                <p class="meal-description">Freshly prepared sushi with premium fish, served with wasabi, ginger and soy sauce.</p>
+                <div class="meal-info">
+                    <span class="meal-price">₹499</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="meal-actions">
+                    <button class="view-details-btn" data-id="1">View Details</button>
+                    <button class="favorite-btn" data-id="1"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="meal-details" id="details-1">
+                    <h4>Details</h4>
+                    <p><strong>Ingredients:</strong> Rice, Fish, Seaweed, Vegetables</p>
+                    <p><strong>Calories:</strong> 350 kcal</p>
+                    <p><strong>Carbohydrates:</strong> 45.0g</p>
+                    <p><strong>Proteins:</strong> 20.0g</p>
+                    <p><strong>Mineral Fats:</strong> 10.0g</p>
+                    <p><strong>Organic:</strong> No</p>
+                    <p><strong>Preparation Time:</strong> 20 mins</p>
+                    <p><strong>Spicy Level:</strong> Low
+                        
+                    </p>
+                </div>
+                <button class="add-to-cart-btn" data-id="1" data-name="Sushi Platter" data-price="499">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Crispy Fried Chicken -->
+        <div class="meal-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="featured-label">Golden Crunch</div>
+            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Crispy Fried Chicken" class="meal-image">
+            <div class="meal-content">
+                <h3 class="meal-title">Crispy Fried Chicken</h3>
+                <p class="meal-description">Spicy crispy fried chicken with rice and flavorful garlic chili sauce.</p>
+                <div class="meal-info">
+                    <span class="meal-price">₹349</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                </div>
+                <div class="meal-actions">
+                    <button class="view-details-btn" data-id="2">View Details</button>
+                    <button class="favorite-btn" data-id="2"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="meal-details" id="details-2">
+                    <h4>Details</h4>
+                    <p><strong>Ingredients:</strong> Chicken, Flour, Spices, Herbs</p>
+                    <p><strong>Calories:</strong> 420 kcal</p>
+                    <p><strong>Carbohydrates:</strong> 20.0g</p>
+                    <p><strong>Proteins:</strong> 30.0g</p>
+                    <p><strong>Mineral Fats:</strong> 26.0g</p>
+                    <p><strong>Organic:</strong> No</p>
+                    <p><strong>Preparation Time:</strong> 25 mins</p>
+                    <p><strong>Spicy Level:</strong> medium
+                
+                    </p>
+                </div>
+                <button class="add-to-cart-btn" data-id="2" data-name="Crispy Fried Chicken" data-price="349">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- South Indian Thali -->
+        <div class="meal-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="featured-label">Signature Dish</div>
+            <img src="https://i.pinimg.com/1200x/38/9c/d5/389cd582824fc68b0cd0d9832aa0efa9.jpg" alt="South Indian Thali" class="meal-image">
+            <div class="meal-content">
+                <h3 class="meal-title">South Indian Thali</h3>
+                <p class="meal-description">A complete meal with rice, sambar, rasam, vegetables, curd, papad, and traditional desserts.</p>
+                <div class="meal-info">
+                    <span class="meal-price">₹399</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <div class="meal-actions">
+                    <button class="view-details-btn" data-id="3">View Details</button>
+                    <button class="favorite-btn" data-id="3"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="meal-details" id="details-3">
+                    <h4>Details</h4>
+                    <p><strong>Ingredients:</strong> Rice, Sambar, Rasam, Vegetables</p>
+                    <p><strong>Calories:</strong> 600 kcal</p>
+                    <p><strong>Carbohydrates:</strong> 80.0g</p>
+                    <p><strong>Proteins:</strong> 18.0g</p>
+                    <p><strong>Mineral Fats:</strong> 20.0g</p>
+                    <p><strong>Organic:</strong> No</p>
+                    <p><strong>Preparation Time:</strong> 30 mins</p>
+                    <p><strong>Spicy Level:</strong> medium
+                    </p>
+                </div>
+                <button class="add-to-cart-btn" data-id="3" data-name="South Indian Thali" data-price="399">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Black Forest Cake -->
+        <div class="meal-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="featured-label">Chocolate Lover</div>
+            <img src="https://i.pinimg.com/1200x/3d/4f/54/3d4f547e4d0155f1f372e59d3bc36777.jpg" alt="Black Forest Cake" class="meal-image">
+            <div class="meal-content">
+                <h3 class="meal-title">Black Forest Cake</h3>
+                <p class="meal-description">Layers of chocolate sponge cake with whipped cream and cherries, topped with chocolate shavings.</p>
+                <div class="meal-info">
+                    <span class="meal-price">₹189</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <div class="meal-actions">
+                    <button class="view-details-btn" data-id="4">View Details</button>
+                    <button class="favorite-btn" data-id="4"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="meal-details" id="details-4">
+                    <h4>Details</h4>
+                    <p><strong>Ingredients:</strong> Chocolate, Cherries, Cream, Sugar</p>
+                    <p><strong>Calories:</strong> 380 kcal</p>
+                    <p><strong>Carbohydrates:</strong> 55.0g</p>
+                    <p><strong>Proteins:</strong> 5.0g</p>
+                    <p><strong>Mineral Fats:</strong> 18.0g</p>
+                    <p><strong>Organic:</strong> No</p>
+                    <p><strong>Preparation Time:</strong> 15 mins</p>
+                    <p><strong>Spicy Level: </strong> No
+                        
+                    </p>
+                </div>
+                <button class="add-to-cart-btn" data-id="4" data-name="Black Forest Cake" data-price="189">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <!-- Offers Section -->
+    <section id="offers" class="offers" data-aos="fade-up">
+        <h2 class="section-title">Limited Time Offers</h2>
+        <div class="offers-container">
+            <!-- Offer 1 -->
+            <div class="offer-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="offer-header">
+                    <h3 class="offer-title">Weekend Feast</h3>
+                    <p class="offer-subtitle">Family Combo Deal</p>
+                    <div class="offer-discount">30%</div>
+                </div>
+                <div class="offer-content">
+                    <p class="offer-description">Get 30% off on family combo meals. Perfect for weekend gatherings with loved ones!</p>
+                    
+                    <div class="food-items">
+                        <h4 class="food-items-title">Includes:</h4>
+                        <ul class="food-list">
+                            <li><i class="fas fa-check-circle"></i> Crispy Fried Chicken (Full)</li>
+                            <li><i class="fas fa-check-circle"></i> Family Size Pizza</li>
+                            <li><i class="fas fa-check-circle"></i> Garlic Bread</li>
+                            <li><i class="fas fa-check-circle"></i> Pasta Dish</li>
+                            <li><i class="fas fa-check-circle"></i> 1.5L Soft Drink</li>
+                            <li><i class="fas fa-check-circle"></i> Dessert of Choice</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="countdown" data-end="2023-12-31T23:59:59">
+                        <div class="countdown-block">
+                            <span class="countdown-value days">00</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-block">
+                            <span class="countdown-value hours">00</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-block">
+                            <span class="countdown-value minutes">00</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-block">
+                            <span class="countdown-value seconds">00</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="offer-footer">
+                    <div class="offer-code">Use Code: WKND30</div>
+                    <p class="offer-expiry">Offer expires on December 31, 2023</p>
+                    <button class="view-items-btn" data-offer="weekend-feast">View Items</button>
+                </div>
+            </div>
+            
+            <!-- Offer 2 -->
+            <div class="offer-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="offer-header">
+                    <h3 class="offer-title">Midnight Cravings</h3>
+                    <p class="offer-subtitle">Late Night Delivery</p>
+                    <div class="offer-discount">25%</div>
+                </div>
+                <div class="offer-content">
+                    <p class="offer-description">Satisfy your late night hunger with 25% off on all orders between 10 PM to 2 AM.</p>
+                    
+                    <div class="food-items">
+                        <h4 class="food-items-title">Popular Items:</h4>
+                        <ul class="food-list">
+                            <li><i class="fas fa-check-circle"></i> Burgers & Sandwiches</li>
+                            <li><i class="fas fa-check-circle"></i> French Fries</li>
+                            <li><i class="fas fa-check-circle"></i> Chicken Wings</li>
+                            <li><i class="fas fa-check-circle"></i> Wraps & Rolls</li>
+                            <li><i class="fas fa-check-circle"></i> Milkshakes</li>
+                            <li><i class="fas fa-check-circle"></i> Ice Cream</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="countdown" data-end="2023-12-15T23:59:59">
+                        <div class="countdown-block">
+                            <span class="countdown-value days">00</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-block">
+                            <span class="countdown-value hours">00</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-block">
+                            <span class="countdown-value minutes">00</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-block">
+                            <span class="countdown-value seconds">00</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="offer-footer">
+                    <div class="offer-code">Use Code: NIGHT25</div>
+                    <p class="offer-expiry">Offer expires on December 15, 2023</p>
+                    <button class="view-items-btn" data-offer="midnight-cravings">View Items</button>
+                </div>
+            </div>
+            
+            <!-- Offer 3 -->
+            <div class="offer-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="offer-header">
+                    <h3 class="offer-title">First Order</h3>
+                    <p class="offer-subtitle">New Customer Special</p>
+                    <div class="offer-discount">20%</div>
+                </div>
+                <div class="offer-content">
+                    <p class="offer-description">New customers get 20% off on their first order. Welcome to the Grill N Chill family!</p>
+                    
+                    <div class="food-items">
+                        <h4 class="food-items-title">Try Our Bestsellers:</h4>
+                        <ul class="food-list">
+                            <li><i class="fas fa-check-circle"></i> Sushi Platter</li>
+                            <li><i class="fas fa-check-circle"></i> South Indian Thali</li>
+                            <li><i class="fas fa-check-circle"></i> Black Forest Cake</li>
+                            <li><i class="fas fa-check-circle"></i> Crispy Fried Chicken</li>
+                            <li><i class="fas fa-check-circle"></i> Special Biryani</li>
+                            <li><i class="fas fa-check-circle"></i> Fresh Salads</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="countdown" data-end="2024-01-31T23:59:59">
+                        <div class="countdown-block">
+                            <span class="countdown-value days">00</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-block">
+                            <span class="countdown-value hours">00</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-block">
+                            <span class="countdown-value minutes">00</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-block">
+                            <span class="countdown-value seconds">00</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="offer-footer">
+                    <div class="offer-code">Use Code: WELCOME20</div>
+                    <p class="offer-expiry">Offer expires on January 31, 2024</p>
+                    <button class="view-items-btn" data-offer="first-order">View Items</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us" data-aos="fade-up">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features-container">
+            <!-- Feature 1 -->
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3 class="feature-title">Fresh Ingredients</h3>
+                <p class="feature-description">
+                    We source only the freshest ingredients from local suppliers to ensure every dish is bursting with flavor and nutrition.
+                </p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3 class="feature-title">Lightning Fast Delivery</h3>
+                <p class="feature-description">
+                    Our dedicated delivery team ensures your food arrives hot and fresh at your doorstep in record time, every time.
+                </p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3 class="feature-title">Expert Chefs</h3>
+                <p class="feature-description">
+                    Our culinary team consists of experienced chefs who are passionate about creating authentic and delicious dishes.
+                </p>
+            </div>
+            
+            <!-- Feature 4 -->
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="feature-title">24/7 Customer Support</h3>
+                <p class="feature-description">
+                    Our friendly customer support team is available round the clock to assist you with any queries or concerns.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section - What Our Customers Say -->
+    <section class="testimonials" data-aos="fade-up">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonials-container">
+            <div class="testimonials-wrapper" id="testimonialsWrapper">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">
+                        Grill N Chill has become my go-to for weekend dinners! The food is always fresh, flavorful, and arrives hot. Their customer service is exceptional too!
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer" class="author-avatar">
+                        <div class="author-info">
+                            <h4 class="author-name">Priya Sharma</h4>
+                            <p class="author-position">Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">
+                        I've tried many food delivery services, but none compare to Grill N Chill. The quality is consistent, and the delivery is always on time. Highly recommended!
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer" class="author-avatar">
+                        <div class="author-info">
+                            <h4 class="author-name">Rahul Verma</h4>
+                            <p class="author-position">Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">
+                        The variety of dishes at Grill N Chill is amazing! From traditional Indian cuisine to international favorites, they have something for everyone. My family loves it!
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Customer" class="author-avatar">
+                        <div class="author-info">
+                            <h4 class="author-name">Anita Desai</h4>
+                            <p class="author-position">Home Chef</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">
+                        As a busy professional, I rely on food delivery services regularly. Grill N Chill never disappoints with their quality, taste, and prompt delivery.
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Customer" class="author-avatar">
+                        <div class="author-info">
+                            <h4 class="author-name">Vikram Mehta</h4>
+                            <p class="author-position">Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 5 -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">
+                        The attention to detail in every dish is remarkable. You can taste the quality ingredients and the passion that goes into cooking. Simply outstanding!
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Customer" class="author-avatar">
+                        <div class="author-info">
+                            <h4 class="author-name">Neha Patel</h4>
+                            <p class="author-position">Food Critic</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-nav">
+                <button id="prevTestimonial"><i class="fas fa-chevron-left"></i></button>
+                <button id="nextTestimonial"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles & Blogs Section -->
+    <section class="articles-blogs" data-aos="fade-up">
+        <h2 class="section-title">Our Blog & Articles</h2>
+        
+        <!-- Featured Article Highlight -->
+        <div class="featured-article-highlight">
+        </div>
+        
+        <div class="articles-container">
+            <!-- Main Article -->
+            <div class="main-article" data-aos="fade-up" data-aos-delay="100">
+                <div class="article-image-container">
+                    <img src="https://i.pinimg.com/736x/9d/83/c1/9d83c14714217f2428cc1b4f060ab375.jpg" alt="Main Article" class="main-article-image">
+                    <div class="article-category">Cooking Tips</div>
+                </div>
+                <div class="main-article-content">
+                    <div class="article-meta">
+                        <div class="article-date">
+                            <i class="fas fa-calendar-alt"></i> January 3, 2023
+                        </div>
+                        <div class="article-reading-time">
+                            <i class="fas fa-clock"></i> 5 min read
+                        </div>
+                    </div>
+                    <h3 class="article-title">The secret tips to prepare a perfect burger & pizza for our customers</h3>
+                    <p class="article-description">
+                        Discover the insider secrets our chefs use to create the perfect burgers and pizzas that keep our customers coming back for more. From selecting the right ingredients to mastering cooking techniques, learn what makes our dishes special.
+                    </p>
+                    <div class="article-full-content" id="main-article-full">
+                        <p>Our chefs have spent years perfecting the art of burger and pizza making. For burgers, the key is in the meat selection - we use a blend of premium cuts with the perfect fat ratio to ensure juiciness. The seasoning is simple but precise: just salt, pepper, and a secret blend of spices that enhances the natural flavor of the beef.</p>
+                        <p>For our pizzas, the dough is everything. We use a 72-hour cold fermentation process that develops complex flavors and creates the perfect chewy yet crispy crust. Our sauce is made from San Marzano tomatoes, seasoned simply with salt, basil, and a touch of garlic.</p>
+                        <p>Cooking techniques are equally important. We sear our burgers at high heat to create a flavorful crust while keeping the inside juicy. Our pizzas are cooked in wood-fired ovens at temperatures exceeding 800°F, creating that perfect char and leopard-spotting on the crust that's the hallmark of authentic pizza.</p>
+                    </div>
+                    <div class="article-footer">
+                        <a href="#" class="read-more-btn" onclick="toggleArticle('main-article-full', this); return false;">Read More</a>
+                        <div class="article-tags">
+                            <span class="tag">Burgers</span>
+                            <span class="tag">Pizza</span>
+                            <span class="tag">Cooking Tips</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Small Articles -->
+            <div class="small-articles">
+                <!-- Small Article 1 -->
+                <div class="small-article" data-aos="fade-up" data-aos-delay="200">
+                    <div class="article-image-container">
+                        <img src="https://i.pinimg.com/736x/7b/7a/4a/7b7a4ad672b6146c6c278cf6c596e3da.jpg" alt="Article" class="small-article-image">
+                        <div class="article-category">Quick Recipes</div>
+                    </div>
+                    <div class="small-article-content">
+                        <div class="article-meta">
+                            <div class="article-date">
+                                <i class="fas fa-calendar-alt"></i> January 3, 2023
+                            </div>
+                            <div class="article-reading-time">
+                                <i class="fas fa-clock"></i> 3 min read
+                            </div>
+                        </div>
+                        <h4 class="small-article-title">How to prepare the perfect french fries in an air fryer</h4>
+                        <p class="small-article-description">
+                            Learn the secrets to making crispy, golden french fries using an air fryer with less oil and more flavor.
+                        </p>
+                        <div class="article-full-content" id="fries-article-full">
+                            <p>The secret to perfect air fryer french fries starts with selecting the right potatoes. Russets are ideal due to their high starch content and low moisture, which results in crispier fries.</p>
+                            <p>Cut your potatoes into uniform sticks, about 1/2 inch thick. Soak them in cold water for at least 30 minutes to remove excess starch, then pat them completely dry - this step is crucial for crispiness.</p>
+                            <p>Toss the fries with just a tablespoon of oil, salt, and any desired seasonings. Preheat your air fryer to 375°F and cook the fries in a single layer for about 15-20 minutes, shaking the basket halfway through. For extra crispiness, increase the temperature to 400°F for the final 3-5 minutes.</p>
+                        </div>
+                        <div class="article-footer">
+                            <a href="#" class="read-more-btn" onclick="toggleArticle('fries-article-full', this); return false;">Read More</a>
+                            <div class="article-tags">
+                                <span class="tag">French Fries</span>
+                                <span class="tag">Air Fryer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Small Article 2 -->
+                <div class="small-article" data-aos="fade-up" data-aos-delay="300">
+                    <div class="article-image-container">
+                        <img src="https://i.pinimg.com/1200x/3f/38/8b/3f388bf1bd7ecabcdb29d54404b99ac0.jpg" alt="Article" class="small-article-image">
+                        <div class="article-category">Chicken Recipes</div>
+                    </div>
+                    <div class="small-article-content">
+                        <div class="article-meta">
+                            <div class="article-date">
+                                <i class="fas fa-calendar-alt"></i> January 3, 2023
+                            </div>
+                            <div class="article-reading-time">
+                                <i class="fas fa-clock"></i> 4 min read
+                            </div>
+                        </div>
+                        <h4 class="small-article-title">How to prepare delicious chicken tenders</h4>
+                        <p class="small-article-description">
+                            Discover the perfect coating and cooking techniques for juicy, tender chicken tenders that will impress your family.
+                        </p>
+                        <div class="article-full-content" id="chicken-article-full">
+                            <p>The key to juicy chicken tenders is in the preparation. Start by cutting chicken breasts into uniform strips, about 1 inch thick. Tenderize them lightly with a meat mallet to ensure even cooking.</p>
+                            <p>For the coating, we use a three-step breading process: first dredge in flour seasoned with salt, pepper, and paprika; then dip in beaten eggs; finally coat with a mixture of breadcrumbs and panko for extra crunch.</p>
+                            <p>Fry at 350°F until golden brown and cooked through, about 3-4 minutes per side. Let them rest on a wire rack to maintain crispiness. Serve with your favorite dipping sauce!</p>
+                        </div>
+                        <div class="article-footer">
+                            <a href="#" class="read-more-btn" onclick="toggleArticle('chicken-article-full', this); return false;">Read More</a>
+                            <div class="article-tags">
+                                <span class="tag">Chicken</span>
+                                <span class="tag">Tenders</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Small Article 3 -->
+                <div class="small-article" data-aos="fade-up" data-aos-delay="400">
+                    <div class="article-image-container">
+                        <img src="https://i.pinimg.com/1200x/fe/30/28/fe3028b92eda60a319cf8dcb04efe4e2.jpg" alt="Article" class="small-article-image">
+                        <div class="article-category">Baking</div>
+                    </div>
+                    <div class="small-article-content">
+                        <div class="article-meta">
+                            <div class="article-date">
+                                <i class="fas fa-calendar-alt"></i> January 3, 2023
+                            </div>
+                            <div class="article-reading-time">
+                                <i class="fas fa-clock"></i> 5 min read
+                            </div>
+                        </div>
+                        <h4 class="small-article-title">5 tips for baking the perfect cupcakes at home</h4>
+                        <p class="small-article-description">
+                            Master the art of baking moist, fluffy cupcakes with these professional tips and tricks from our pastry chefs.
+                        </p>
+                        <div class="article-full-content" id="cupcakes-article-full">
+                            <p><strong>1. Measure accurately:</strong> Baking is a science. Use a kitchen scale for precise measurements, especially for flour. Too much flour results in dry cupcakes.</p>
+                            <p><strong>2. Room temperature ingredients:</strong> Eggs, butter, and milk should be at room temperature to create a smooth, well-emulsified batter.</p>
+                            <p><strong>3. Don't overmix:</strong> Mix batter just until ingredients are combined. Overmixing develops gluten, making cupcakes tough instead of tender.</p>
+                            <p><strong>4. Proper oven temperature:</strong> Preheat your oven fully and use an oven thermometer to ensure accuracy. Bake at the temperature specified in the recipe.</p>
+                            <p><strong>5. Cool completely:</strong> Let cupcakes cool in the pan for 5 minutes, then transfer to a wire rack. Frost only when completely cool to prevent melting.</p>
+                        </div>
+                        <div class="article-footer">
+                            <a href="#" class="read-more-btn" onclick="toggleArticle('cupcakes-article-full', this); return false;">Read More</a>
+                            <div class="article-tags">
+                                <span class="tag">Cupcakes</span>
+                                <span class="tag">Baking Tips</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Small Article 4 -->
+                <div class="small-article" data-aos="fade-up" data-aos-delay="500">
+                    <div class="article-image-container">
+                        <img src="https://i.pinimg.com/1200x/0c/54/c2/0c54c2e7148ea5ae05d702aa64c86451.jpg" alt="Article" class="small-article-image">
+                        <div class="article-category">Italian Cuisine</div>
+                    </div>
+                    <div class="small-article-content">
+                        <div class="article-meta">
+                            <div class="article-date">
+                                <i class="fas fa-calendar-alt"></i> January 3, 2023
+                            </div>
+                            <div class="article-reading-time">
+                                <i class="fas fa-clock"></i> 6 min read
+                            </div>
+                        </div>
+                        <h4 class="small-article-title">The art of making authentic Italian pizza</h4>
+                        <p class="small-article-description">
+                            Learn the traditional techniques for making authentic Italian pizza with the perfect crust and toppings.
+                        </p>
+                        <div class="article-full-content" id="pizza-article-full">
+                            <p>Authentic Italian pizza begins with the dough. We use a simple recipe of high-quality flour, water, yeast, and salt. The dough is kneaded until smooth and elastic, then left to rise slowly in the refrigerator for at least 24 hours. This slow fermentation develops complex flavors and creates the perfect texture.</p>
+                            <p>When shaping the pizza, use your hands to gently stretch the dough into a thin circle, preserving the air bubbles that formed during fermentation. The center should be thin while the edges (cornicione) remain slightly thicker to create that characteristic puffy crust.</p>
+                            <p>For toppings, less is more. A classic Margherita needs only San Marzano tomato sauce, fresh mozzarella di bufala, fresh basil leaves, and a drizzle of extra virgin olive oil. The pizza is then baked in a wood-fired oven at extremely high temperatures (around 900°F) for just 60-90 seconds, resulting in a perfectly charred yet tender crust.</p>
+                        </div>
+                        <div class="article-footer">
+                            <a href="#" class="read-more-btn" onclick="toggleArticle('pizza-article-full', this); return false;">Read More</a>
+                            <div class="article-tags">
+                                <span class="tag">Pizza</span>
+                                <span class="tag">Italian</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Blog Section Footer -->
+        <div class="blog-section-footer">
+            
+            <div class="blog-subscribe">
+                <p>Subscribe to our newsletter for the latest recipes and culinary tips from our chefs.</p>
+                <form class="blog-subscribe-form" id="blogSubscribeForm">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Items Modal -->
+    <div id="offerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Offer Items</h2>
+                <p class="modal-subtitle" id="modalSubtitle">Special selection for you</p>
+            </div>
+            <div class="modal-items" id="modalItems">
+                <!-- Items will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="auth-modal-header">
+                <h2 class="auth-modal-title">Sign In Required</h2>
+                <p class="auth-modal-subtitle">Please sign in or create an account to continue</p>
+            </div>
+            <div class="auth-options">
+                <div class="auth-option">
+                    <h3>Already have an account?</h3>
+                    <p>Sign in to access your account</p>
+                    <a href="signin.html" class="btn-auth">Sign In</a>
+                </div>
+                <div class="auth-option">
+                    <h3>New to Grill N Chill?</h3>
+                    <p>Create an account to get started</p>
+                    <a href="signup.html" class="btn-auth btn-secondary">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favoritesModal" class="favorites-modal">
+        <div class="favorites-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="favorites-header">
+                <h2 class="favorites-title">Your Favorites</h2>
+                <p class="favorites-subtitle">All your loved dishes in one place</p>
+            </div>
+            <div class="favorites-container" id="favoritesContainer">
+                <!-- Favorites will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Item added to cart!</span>
+    </div>
+
+    <!-- Floating Cart Icon -->
+    <div class="floating-cart" id="floatingCart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="floating-cart-count" id="floatingCartCount">0</span>
+    </div>
+
+    <!-- Cart Panel -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+            <div class="cart-empty" id="cartEmpty" style="display: none;">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Your cart is empty</p>
+                <a href="#" class="btn" id="continueShoppingBtn">Continue Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Overlay for cart panel -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- AI Chat Box -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <h3>Grill N Chill Assistant</h3>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                Hello! I'm your Grill N Chill assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message...">
+            <button class="chat-send" id="chatSend">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="chat-button" id="chatButton">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <!-- Footer Section -->
+    <footer style="background: #000000; padding: 40px 20px; text-align: center; border-top: 1px solid #333;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 30px;">
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">Grill N Chill</h3>
+                    <p style="color: #ddd; line-height: 1.6;">Fresh. Flavorful. Served with Love. We're passionate about bringing you the best dining experience with authentic flavors and quality ingredients.</p>
+                    <div style="margin-top: 15px;">
+                        <!-- Replace with actual social media URLs -->
+                        <a href="https://facebook.com/grillnchill" target="_blank" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/grillnchill" target="_blank" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/grillnchill" target="_blank" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fab fa-twitter"></i></a>
+                        <a href="https://youtube.com/grillnchill" target="_blank" style="color: #fff; font-size: 20px;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="index.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">Home</a></li>
+                        <li style="margin-bottom: 10px;"><a href="menu.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">Menu</a></li>
+                        <li style="margin-bottom: 10px;"><a href="offers.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">Offers</a></li>
+                        <li style="margin-bottom: 10px;"><a href="about.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">About Us</a></li>
+                        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">Contact Info</h3>
+                    <ul style="list-style: none; color: #ddd;">
+                        <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-map-marker-alt" style="color: #e74c3c; margin-right: 10px;"></i>
+                            123 Food Street, Amaravathi, India
+                        </li>
+                        <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-phone" style="color: #e74c3c; margin-right: 10px;"></i>
+                            <a href="tel:+919550143924" style="color: #ddd; text-decoration: none;">+91 9550143924</a>
+                        </li>
+                        <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-envelope" style="color: #e74c3c; margin-right: 10px;"></i>
+                            <a href="mailto:info@grillnchill.com" style="color: #ddd; text-decoration: none;">info@grillnchill.com</a>
+                        </li>
+                        <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-clock" style="color: #e74c3c; margin-right: 10px;"></i>
+                            Open: 24/7
+                        </li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">Newsletter</h3>
+                    <p style="color: #ddd; margin-bottom: 15px;">Subscribe to get special offers and weekly menu updates.</p>
+                    <form action="subscribe.php" method="post" style="display: flex;">
+                        <input type="email" name="email" placeholder="Your email address" required style="flex: 1; padding: 12px; border: none; border-radius: 5px 0 0 5px; outline: none;">
+                        <button type="submit" style="background: #e74c3c; color: white; border: none; padding: 0 15px; border-radius: 0 5px 5px 0; cursor: pointer;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #333; padding-top: 20px; color: #aaa; font-size: 14px;">
+                <p>&copy; 2023 Grill N Chill. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

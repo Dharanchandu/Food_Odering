@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Grill N Chill - Learn about our story, mission, vision, and commitment to serving fresh, flavorful food with love.">
+    <title>About Us | Grill N Chill</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #000000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #e74c3c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: #e74c3c;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #e74c3c;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a.active {
+            color: #e74c3c;
+        }
+
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: rgba(20, 20, 20, 0.95);
+            min-width: 250px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            padding: 10px 0;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown-menu.show {
+            display: flex;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+            width: 100%;
+        }
+
+        .dropdown-menu li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #fff;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: rgba(231, 76, 60, 0.2);
+        }
+
+        .dropdown-menu li a i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+            color: #e74c3c;
+        }
+
+        .dropdown-menu li.divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 8px 0;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://i.pinimg.com/1200x/b5/6b/84/b56b84f643a8efba386fd42ef7cc1b1c.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+            z-index: 1;
+        }
+
+        .about-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            animation: fadeInScale 1.5s ease-out;
+        }
+
+        .about-hero p {
+            font-size: 22px;
+            color: #ddd;
+            line-height: 1.6;
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 50px;
+            background: #000000;
+            text-align: center;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+            padding: 30px 20px;
+            background: #000000;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: #000000;
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .stat-item:hover .stat-number {
+            color: #e74c3c;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: #ddd;
+        }
+
+        /* About Content Sections */
+        .about-section {
+            padding: 80px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+    font-size: 42px;
+    margin-bottom: 40px;
+    color: #ffffff;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            bottom: -15px;
+            left: 20%;
+            border-radius: 10px;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #e74c3c;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(231, 76, 60, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .about-image:hover::after {
+            opacity: 1;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 80px 50px;
+            background: #000000;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .timeline-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #e74c3c;
+            border: 4px solid #ffffff;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.2);
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::after {
+            right: -17px;
+        }
+
+        .right::after {
+            left: -16px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background: #000000;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-10px);
+            box-shadow: #000000;
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+
+        .timeline-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #e74c3c;
+        }
+
+        .timeline-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: #000000;
+            padding: 80px 50px;
+        }
+
+        .team-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            background: #000000;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+
+        .member-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .member-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-member:hover .member-image {
+            transform: scale(1.1);
+        }
+
+        .member-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.8) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .team-member:hover .member-overlay {
+            opacity: 1;
+        }
+
+        .member-info {
+            padding: 20px;
+            position: relative;
+        }
+
+        .member-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+
+        .member-position {
+            font-size: 16px;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .member-bio {
+            font-size: 14px;
+            color: #ddd;
+            line-height: 1.5;
+        }
+
+        .social-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 18px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: #e74c3c;
+            transform: translateY(-3px);
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 80px 50px;
+            background: #000000;
+        }
+
+        .values-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            flex: 1;
+            min-width: 250px;
+            max-width: 280px;
+            background: #000000;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .value-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            background: #000000;
+            border-color: rgba(231, 76, 60, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .value-icon {
+            font-size: 50px;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: #ff6b6b;
+        }
+
+        .value-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .value-description {
+            font-size: 16px;
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        /* Footer Section */
+        footer {
+            background: #000000;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #e74c3c;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 20px;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e74c3c;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-hero h1 {
+                font-size: 48px;
+            }
+            
+            .about-hero p {
+                font-size: 20px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                width: 100%;
+                height: 300px;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .left::after, .right::after {
+                left: 21px;
+            }
+
+            .right {
+                left: 0%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .about-hero {
+                height: 50vh;
+            }
+
+            .about-hero h1 {
+                font-size: 36px;
+            }
+            
+            .about-hero p {
+                font-size: 18px;
+            }
+
+            .about-section, .team-section, .values-section, .stats-section, .timeline-section {
+                padding: 40px 20px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .team-member, .value-card, .stat-item {
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fas fa-utensils"></i> Grill N Chill
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#offers">Offers</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">☰</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                        <li><a href="My Orders.html"><i class="fas fa-shopping-bag"></i> My Orders</a></li>
+                        <li><a href="favorites.html"><i class="fas fa-heart"></i> Favorites</a></li>
+                        <li><a href="wallet.html"><i class="fas fa-wallet"></i> Wallet / Coupons</a></li>
+                        <li class="divider"></li>
+                        <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li><a href="Help.html"><i class="fas fa-question-circle"></i> Help</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1>About Grill N Chill</h1>
+            <p>Our story, passion, and commitment to bringing you fresh, flavorful food served with love.</p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number" data-target="100000">0</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="stat-number" data-target="25">0</div>
+                <div class="stat-label">Locations</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="stat-number" data-target="150">0</div>
+                <div class="stat-label">Menu Items</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-label">Awards Won</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="about-section">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-content">
+            <div class="about-text">
+    <h3>From Passion to Plate</h3>
+    <p>Grill N Chill began with a simple dream — to turn the love for food into unforgettable experiences. Founded in 2015 by Chef Rajesh Kumar, our story started in a small kitchen where passion met the grill.</p>
+    <p>What began as a humble food truck has grown into a nationwide favorite, known for our signature flavors, warm hospitality, and unwavering commitment to quality. Even as we expand, our heart remains the same — serving honest food made with care.</p>
+    <p>Every dish at Grill N Chill is a celebration of flavor, creativity, and connection — crafted to make every dining moment truly special.</p>
+</div>
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Our Restaurant">
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="about-section">
+            <h2 class="section-title">Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2015</div>
+                        <h3>The Beginning</h3>
+                        <p>Grill N Chill started as a small food truck in Amaravathi, serving authentic grilled delicacies with a modern twist.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2017</div>
+                        <h3>First Restaurant</h3>
+                        <p>Opened our first brick-and-mortar restaurant in Hyderabad, expanding our menu and team.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2019</div>
+                        <h3>Expansion</h3>
+                        <p>Grew to 5 locations across Telangana and Andhra Pradesh, becoming a regional favorite.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2021</div>
+                        <h3>National Recognition</h3>
+                        <p>Received the "Best Restaurant Chain" award and expanded to 15 locations across India.</p>
+                    </div>
+                </div>
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024</div>
+                        <h3>International Recognition</h3>
+                        <p>Honored with the "Global Culinary Excellence" award at the International Food Festival in Dubai, expanding our global presence and opening our first international location in Singapore.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025</div>
+                        <h3>Present Day</h3>
+                        <p>Now with 25 locations nationwide, serving over a million customers with the same passion and commitment to quality.</p>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="about-section">
+        <h2 class="section-title">Our Mission</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Our Mission">
+            </div>
+            <div class="about-text">
+    <h3>Bringing People Together Through Flavor</h3>
+    <p>At Grill N Chill, we believe food is more than a meal—it’s a way to connect, share stories, and create memories. Every dish is crafted with passion using fresh, locally sourced ingredients to celebrate both tradition and creativity.</p>
+    <p>We’re here to serve experiences that warm the heart, delight the taste buds, and bring people closer—one plate at a time.</p>
+</div>
+
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="about-section">
+        <h2 class="section-title">Our Vision</h2>
+        <div class="about-content">
+           <div class="about-text">
+    <h3>Redefining the Dining Experience</h3>
+    <p>At Grill N Chill, our vision is to be a globally loved culinary brand—celebrated for exceptional flavors, innovative dining, and heartfelt hospitality. We bring communities together by blending local tastes with our signature style, creating experiences that feel both unique and familiar.</p>
+    <p>Driven by sustainability, we’re shaping the future of dining through mindful sourcing and zero-waste initiatives, transforming every meal into a moment of purpose and joy.</p>
+</div>
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Our Vision">
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="about-section">
+            <h2 class="section-title">Meet Our Team</h2>
+            <div class="team-container">
+                <!-- Team Member 1 -->
+                <div class="team-member">
+                    <div class="member-image-container">
+                        <img src="https://i.pinimg.com/736x/ab/ff/22/abff229e7ce2953b9c7c59b246f9ed92.jpg" alt="Chef" class="member-image">
+                        <div class="member-overlay"></div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Rajesh Kumar</h3>
+                        <p class="member-position">Founder & Head Chef</p>
+                        <p class="member-bio">With over 20 years of culinary experience, Rajesh brings passion and creativity to every dish. His vision is the heart of Grill N Chill.</p>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-member">
+                    <div class="member-image-container">
+                        <img src="https://i.pinimg.com/1200x/5f/cb/0a/5fcb0a5578d81bba2917013c511cc247.jpg" alt="Manager" class="member-image">
+                        <div class="member-overlay"></div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Priya Sharma</h3>
+                        <p class="member-position">Restaurant Manager</p>
+                        <p class="member-bio">Priya ensures every guest has a memorable experience. Her attention to detail and warm hospitality define the Grill N Chill service.</p>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-member">
+                    <div class="member-image-container">
+                        <img src="https://i.pinimg.com/736x/23/ba/94/23ba94ede63d76cfc0becfb1c994517b.jpg" alt="Chef" class="member-image">
+                        <div class="member-overlay"></div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Amit Patel</h3>
+                        <p class="member-position">Executive Chef</p>
+                        <p class="member-bio">Amit's innovative approach to traditional flavors has earned him recognition. He leads our culinary team with creativity and precision.</p>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="about-section">
+            <h2 class="section-title">Our Values</h2>
+            <div class="values-container">
+                <!-- Value 1 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="value-title">Fresh Ingredients</h3>
+                    <p class="value-description">
+                        We source only the freshest ingredients from local suppliers to ensure every dish is bursting with flavor and nutrition.
+                    </p>
+                </div>
+                
+                <!-- Value 2 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="value-title">Passion for Food</h3>
+                    <p class="value-description">
+                        Our team is driven by a genuine love for food. We pour our hearts into every dish we create, ensuring an exceptional dining experience.
+                    </p>
+                </div>
+                
+                <!-- Value 3 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="value-title">Community Focus</h3>
+                    <p class="value-description">
+                        We believe in giving back to the community that supports us. Through various initiatives, we strive to make a positive impact.
+                    </p>
+                </div>
+                
+                <!-- Value 4 -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="value-title">Sustainability</h3>
+                    <p class="value-description">
+                        We're committed to sustainable practices, from sourcing eco-friendly packaging to minimizing food waste and energy consumption.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer Section -->
+    <footer style="background: #000000; padding: 40px 20px; text-align: center; border-top: 1px solid #333;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 30px;">
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">Grill N Chill</h3>
+                    <p style="color: #ddd; line-height: 1.6;">Fresh. Flavorful. Served with Love. We're passionate about bringing you the best dining experience with authentic flavors and quality ingredients.</p>
+                    <div style="margin-top: 15px;">
+                        <!-- Replace with actual social media URLs -->
+                        <a href="https://facebook.com/grillnchill" target="_blank" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/grillnchill" target="_blank" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/grillnchill" target="_blank" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fab fa-twitter"></i></a>
+                        <a href="https://youtube.com/grillnchill" target="_blank" style="color: #fff; font-size: 20px;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="index.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">Home</a></li>
+                        <li style="margin-bottom: 10px;"><a href="menu.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">Menu</a></li>
+                        <li style="margin-bottom: 10px;"><a href="offers.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">Offers</a></li>
+                        <li style="margin-bottom: 10px;"><a href="about.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">About Us</a></li>
+                        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: #ddd; text-decoration: none; transition: color 0.3s;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">Contact Info</h3>
+                    <ul style="list-style: none; color: #ddd;">
+                        <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-map-marker-alt" style="color: #e74c3c; margin-right: 10px;"></i>
+                            123 Food Street, Amaravathi, India
+                        </li>
+                        <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-phone" style="color: #e74c3c; margin-right: 10px;"></i>
+                            <a href="tel:+919550143924" style="color: #ddd; text-decoration: none;">+91 9550143924</a>
+                        </li>
+                        <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-envelope" style="color: #e74c3c; margin-right: 10px;"></i>
+                            <a href="mailto:info@grillnchill.com" style="color: #ddd; text-decoration: none;">info@grillnchill.com</a>
+                        </li>
+                        <li style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-clock" style="color: #e74c3c; margin-right: 10px;"></i>
+                            Open: 24/7
+                        </li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">Newsletter</h3>
+                    <p style="color: #ddd; margin-bottom: 15px;">Subscribe to get special offers and weekly menu updates.</p>
+                    <form action="subscribe.php" method="post" style="display: flex;">
+                        <input type="email" name="email" placeholder="Your email address" required style="flex: 1; padding: 12px; border: none; border-radius: 5px 0 0 5px; outline: none;">
+                        <button type="submit" style="background: #e74c3c; color: white; border: none; padding: 0 15px; border-radius: 0 5px 5px 0; cursor: pointer;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #333; padding-top: 20px; color: #aaa; font-size: 14px;">
+                <p>&copy; 2023 Grill N Chill. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dropdown Menu Toggle
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+            
+            dropdownToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                dropdownMenu.classList.toggle('show');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.dropdown')) {
+                    dropdownMenu.classList.remove('show');
+                }
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.background = 'rgba(0, 0, 0, 0.95)';
+                    header.style.padding = '15px 50px';
+                } else {
+                    header.style.background = 'rgba(0, 0, 0, 0.8)';
+                    header.style.padding = '20px 50px';
+                }
+            });
+            
+            // Counter animation for stats
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            const countUp = () => {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(countUp, 10);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                });
+            };
+            
+            // Trigger counter animation when stats section is in viewport
+            const statsSection = document.querySelector('.stats-section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        countUp();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            observer.observe(statsSection);
+            
+            // Timeline animation
+            const timelineContainers = document.querySelectorAll('.timeline-container');
+            
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, observerOptions);
+            
+            timelineContainers.forEach(container => {
+                timelineObserver.observe(container);
+            });
+        });
+    </script>
+</body>
+</html>

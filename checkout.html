@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grill N Chill Checkout - Complete your order.">
+    <title>Grill N Chill | Checkout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #000000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #e74c3c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: #e74c3c;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #e74c3c;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Back Button */
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-btn i {
+            margin-right: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(231, 76, 60, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Checkout Container */
+        .checkout-container {
+            padding: 40px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 42px;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-align: center;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            bottom: -15px;
+            left: 20%;
+            border-radius: 10px;
+        }
+
+        /* Checkout Content */
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #e74c3c;
+        }
+
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #e74c3c;
+            font-weight: 500;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .quantity-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #e74c3c;
+        }
+
+        .quantity-display {
+            margin: 0 10px;
+            font-weight: 500;
+        }
+
+        .order-totals {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .total-row:last-child {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .total-row:last-child span:last-child {
+            color: #e74c3c;
+        }
+
+        /* Checkout Form */
+        .checkout-form {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            background: rgba(231, 76, 60, 0.2);
+            border-color: #e74c3c;
+        }
+
+        .payment-method.selected {
+            background: rgba(231, 76, 60, 0.3);
+            border-color: #e74c3c;
+        }
+
+        .payment-method i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .place-order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .place-order-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: #aaa;
+        }
+
+        .empty-cart i {
+            font-size: 80px;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .empty-cart h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .empty-cart p {
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .empty-cart a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            margin-right: 10px;
+            color: #e74c3c;
+            font-size: 20px;
+        }
+
+        /* Scanner Modal */
+        .scanner-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scanner-container {
+            background: #222;
+            border-radius: 15px;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .scanner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .scanner-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-scanner {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        #qr-reader {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .scanner-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .scanner-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scanner-btn:hover {
+            background: rgba(231, 76, 60, 0.3);
+        }
+
+        /* Payment Details Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .payment-container {
+            background: #222;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .payment-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-payment {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .payment-form {
+            margin-top: 20px;
+        }
+
+        .payment-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .payment-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        /* UPI Payment Section */
+        .upi-payment-container {
+            text-align: center;
+        }
+
+        .upi-payment-container h3 {
+            margin-bottom: 15px;
+            color: #e74c3c;
+        }
+
+        .upi-payment-container p {
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .qr-code-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        #upi-qr-code {
+            border: 5px solid #fff;
+            border-radius: 10px;
+        }
+
+        .upi-details {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .upi-details p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .upi-id {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .payment-instructions {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 3px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .payment-instructions h4 {
+            margin-bottom: 10px;
+            color: #e74c3c;
+        }
+
+        .payment-instructions ol {
+            padding-left: 20px;
+            text-align: left;
+        }
+
+        .payment-instructions li {
+            margin-bottom: 8px;
+        }
+
+        /* Order Tracking */
+        .order-tracking {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tracking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .tracking-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+        }
+
+        .tracking-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .step-icon.active {
+            background: #e74c3c;
+        }
+
+        .step-icon.completed {
+            background: #27ae60;
+        }
+
+        .step-name {
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .checkout-container {
+                padding: 30px 20px;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .tracking-steps {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tracking-steps::before {
+                display: none;
+            }
+
+            .tracking-step {
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .tracking-step::before {
+                content: '';
+                position: absolute;
+                top: 25px;
+                left: 25px;
+                width: 2px;
+                height: calc(100% + 20px);
+                background: rgba(255, 255, 255, 0.1);
+                z-index: -1;
+            }
+
+            .tracking-step:last-child::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="menu.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Menu
+        </a>
+        <a href="index.html" class="logo">
+            <i class="fas fa-utensils"></i> Grill N Chill
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="index.html#offers">Offers</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="checkout-container">
+        <h1 class="page-title">Checkout</h1>
+        
+        <div class="checkout-content" id="checkoutContent">
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2 class="section-title">Order Summary</h2>
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be dynamically loaded here -->
+                </div>
+                <div class="order-totals">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Delivery Fee:</span>
+                        <span id="deliveryFee">₹50</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax:</span>
+                        <span id="tax">₹0</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <span id="total">₹0</span>
+                    </div>
+                </div>
+                
+                <!-- Order Tracking -->
+                <div class="order-tracking">
+                    <h2 class="section-title">Order Status</h2>
+                    <div class="tracking-steps">
+                        <div class="tracking-step">
+                            <div class="step-icon" id="step1">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="step-name">Cart</div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-icon" id="step2">
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            <div class="step-name">Order</div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-icon" id="step3">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="step-name">Preparing</div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-icon" id="step4">
+                                <i class="fas fa-motorcycle"></i>
+                            </div>
+                            <div class="step-name">On the way</div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-icon" id="step5">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="step-name">Delivered</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Checkout Form -->
+            <div class="checkout-form">
+                <h2 class="section-title">Delivery Information</h2>
+                <form id="checkoutForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderNotes">Order Notes (Optional)</label>
+                        <textarea id="orderNotes" name="orderNotes" rows="2" placeholder="Special instructions, allergies, etc."></textarea>
+                    </div>
+                    
+                    <h2 class="section-title">Payment Method</h2>
+                    <div class="payment-methods">
+                        <div class="payment-method" data-method="cod">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Cash on Delivery</span>
+                        </div>
+                        <div class="payment-method" data-method="card">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Credit/Debit Card</span>
+                        </div>
+                        <div class="payment-method" data-method="upi">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>UPI</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="place-order-btn" id="placeOrderBtn">Place Order</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="empty-cart" id="emptyCart" style="display: none;">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>Your Cart is Empty</h3>
+            <p>You haven't added any items to your cart yet.</p>
+            <a href="menu.html">Browse Menu</a>
+        </div>
+    </div>
+
+    <!-- Scanner Modal -->
+    <div class="scanner-modal" id="scannerModal">
+        <div class="scanner-container">
+            <div class="scanner-header">
+                <h3 class="scanner-title">Scan QR Code</h3>
+                <button class="close-scanner" id="closeScanner">&times;</button>
+            </div>
+            <div id="qr-reader"></div>
+            <div class="scanner-buttons">
+                <button class="scanner-btn" id="switchCamera">Switch Camera</button>
+                <button class="scanner-btn" id="manualEntry">Manual Entry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Details Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-container">
+            <div class="payment-header">
+                <h3 class="payment-title" id="paymentTitle">Enter Payment Details</h3>
+                <button class="close-payment" id="closePayment">&times;</button>
+            </div>
+            <div class="payment-form" id="paymentForm">
+                <!-- Payment form will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Order placed successfully!</span>
+    </div>
+
+    <script>
+        // DOM elements
+        const cartItems = document.getElementById('cartItems');
+        const subtotal = document.getElementById('subtotal');
+        const deliveryFee = document.getElementById('deliveryFee');
+        const tax = document.getElementById('tax');
+        const total = document.getElementById('total');
+        const checkoutContent = document.getElementById('checkoutContent');
+        const emptyCart = document.getElementById('emptyCart');
+        const checkoutForm = document.getElementById('checkoutForm');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        const placeOrderBtn = document.getElementById('placeOrderBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        // Scanner elements
+        const scannerModal = document.getElementById('scannerModal');
+        const closeScanner = document.getElementById('closeScanner');
+        const switchCamera = document.getElementById('switchCamera');
+        const manualEntry = document.getElementById('manualEntry');
+        
+        // Payment modal elements
+        const paymentModal = document.getElementById('paymentModal');
+        const closePayment = document.getElementById('closePayment');
+        const paymentTitle = document.getElementById('paymentTitle');
+        const paymentForm = document.getElementById('paymentForm');
+        
+        // Order tracking elements
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const step4 = document.getElementById('step4');
+        const step5 = document.getElementById('step5');
+
+        // Cart data
+        let cart = [];
+        let selectedPaymentMethod = 'cod';
+        let html5QrCode;
+        let currentCameraId = 0;
+        let cameras = [];
+        let orderId = null;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load cart from localStorage
+            loadCart();
+            
+            // Check if user is logged in
+            checkUserLoggedIn();
+            
+            // Render cart items
+            renderCartItems();
+            
+            // Initialize order tracking
+            updateOrderTracking(1);
+            
+            // Payment method selection
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedPaymentMethod = this.getAttribute('data-method');
+                    
+                    // Show payment details if needed
+                    if (selectedPaymentMethod === 'upi') {
+                        showPaymentModal('UPI Payment', 'upi');
+                    } else if (selectedPaymentMethod === 'card') {
+                        showPaymentModal('Card Payment', 'card');
+                    }
+                });
+            });
+            
+            // Set default payment method
+            document.querySelector('.payment-method[data-method="cod"]').classList.add('selected');
+            
+            // Form submission
+            checkoutForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                placeOrder();
+            });
+            
+            // Scanner modal events
+            closeScanner.addEventListener('click', closeScannerModal);
+            switchCamera.addEventListener('click', switchCameraFn);
+            manualEntry.addEventListener('click', function() {
+                closeScannerModal();
+                showPaymentModal('Enter UPI ID', 'upi');
+            });
+            
+            // Payment modal events
+            closePayment.addEventListener('click', closePaymentModal);
+            
+            // Initialize cameras for scanner
+            initCameras();
+        });
+
+        // Initialize cameras for QR scanner
+        function initCameras() {
+            Html5Qrcode.getCameras().then(devices => {
+                if (devices && devices.length) {
+                    cameras = devices;
+                }
+            }).catch(err => {
+                console.error(`Error getting cameras: ${err}`);
+            });
+        }
+
+        // Check if user is logged in
+        function checkUserLoggedIn() {
+            const isLoggedIn = localStorage.getItem('userLoggedIn');
+            const userName = localStorage.getItem('userName');
+            
+            if (isLoggedIn === 'true' && userName) {
+                // Pre-fill form with user data
+                document.getElementById('firstName').value = userName.split(' ')[0] || '';
+                document.getElementById('lastName').value = userName.split(' ')[1] || '';
+                document.getElementById('email').value = localStorage.getItem('userEmail') || '';
+                document.getElementById('phone').value = localStorage.getItem('userPhone') || '';
+                document.getElementById('address').value = localStorage.getItem('userAddress') || '';
+            }
+        }
+
+        // Load cart from localStorage
+        function loadCart() {
+            const savedCart = localStorage.getItem('grillnchill_cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        }
+
+        // Render cart items
+        function renderCartItems() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                checkoutContent.style.display = 'none';
+                emptyCart.style.display = 'block';
+                return;
+            }
+            
+            checkoutContent.style.display = 'grid';
+            emptyCart.style.display = 'none';
+            
+            let subtotalAmount = 0;
+            
+            cart.forEach(item => {
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                
+                // Calculate item price (remove ₹ symbol and convert to number)
+                const itemPrice = parseInt(item.price.replace('₹', ''));
+                const itemTotal = itemPrice * item.quantity;
+                subtotalAmount += itemTotal;
+                
+                cartItemElement.innerHTML = `
+                    <img src="${item.image || 'https://via.placeholder.com/70x70?text=Food'}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-name">${item.name}</h4>
+                        <div class="cart-item-price">${item.price}</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease-quantity" data-id="${item.id}">-</button>
+                            <span class="quantity-display">${item.quantity}</span>
+                            <button class="quantity-btn increase-quantity" data-id="${item.id}">+</button>
+                        </div>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItemElement);
+                
+                // Add event listeners
+                const decreaseBtn = cartItemElement.querySelector('.decrease-quantity');
+                const increaseBtn = cartItemElement.querySelector('.increase-quantity');
+                
+                decreaseBtn.addEventListener('click', function() {
+                    decreaseQuantity(item.id);
+                });
+                
+                increaseBtn.addEventListener('click', function() {
+                    increaseQuantity(item.id);
+                });
+            });
+            
+            // Update totals
+            const deliveryFeeAmount = 50;
+            const taxAmount = Math.round(subtotalAmount * 0.05); // 5% tax
+            const totalAmount = subtotalAmount + deliveryFeeAmount + taxAmount;
+            
+            subtotal.textContent = `₹${subtotalAmount}`;
+            deliveryFee.textContent = `₹${deliveryFeeAmount}`;
+            tax.textContent = `₹${taxAmount}`;
+            total.textContent = `₹${totalAmount}`;
+        }
+
+        // Increase item quantity
+        function increaseQuantity(itemId) {
+            const cartItem = cart.find(item => item.id == itemId);
+            
+            if (cartItem) {
+                cartItem.quantity += 1;
+                saveCart();
+                renderCartItems();
+            }
+        }
+
+        // Decrease item quantity
+        function decreaseQuantity(itemId) {
+            const cartItemIndex = cart.findIndex(item => item.id == itemId);
+            
+            if (cartItemIndex !== -1) {
+                if (cart[cartItemIndex].quantity > 1) {
+                    cart[cartItemIndex].quantity -= 1;
+                } else {
+                    cart.splice(cartItemIndex, 1);
+                }
+                saveCart();
+                renderCartItems();
+            }
+        }
+
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('grillnchill_cart', JSON.stringify(cart));
+        }
+
+        // Show scanner modal
+        function showScannerModal() {
+            scannerModal.style.display = 'flex';
+            
+            // Start QR scanner
+            html5QrCode = new Html5Qrcode("qr-reader");
+            
+            const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+            
+            html5QrCode.start(
+                { facingMode: "environment" },
+                config,
+                (decodedText, decodedResult) => {
+                    // Handle the scanned code
+                    handleScannedCode(decodedText);
+                },
+                (errorMessage) => {
+                    // Handle scan error
+                    console.log(`QR Code scan error = ${errorMessage}`);
+                }
+            ).catch((err) => {
+                console.error(`Unable to start scanning: ${err}`);
+                showToast('Unable to access camera. Please check permissions.');
+                closeScannerModal();
+            });
+        }
+
+        // Close scanner modal
+        function closeScannerModal() {
+            scannerModal.style.display = 'none';
+            
+            // Stop QR scanner
+            if (html5QrCode) {
+                html5QrCode.stop().catch(err => {
+                    console.error(`Unable to stop scanning: ${err}`);
+                });
+            }
+        }
+
+        // Switch camera
+        function switchCameraFn() {
+            if (cameras.length > 1) {
+                currentCameraId = (currentCameraId + 1) % cameras.length;
+                
+                // Stop current scanner
+                html5QrCode.stop().then(() => {
+                    // Start with new camera
+                    html5QrCode.start(
+                        { deviceId: cameras[currentCameraId].id },
+                        { fps: 10, qrbox: { width: 250, height: 250 } },
+                        (decodedText, decodedResult) => {
+                            handleScannedCode(decodedText);
+                        },
+                        (errorMessage) => {
+                            console.log(`QR Code scan error = ${errorMessage}`);
+                        }
+                    ).catch((err) => {
+                        console.error(`Unable to start scanning: ${err}`);
+                    });
+                }).catch(err => {
+                    console.error(`Unable to stop scanning: ${err}`);
+                });
+            }
+        }
+
+        // Handle scanned code
+        function handleScannedCode(decodedText) {
+            // Check if it's a UPI ID
+            if (decodedText.includes('upi://pay') || decodedText.includes('@')) {
+                closeScannerModal();
+                
+                // Extract UPI ID
+                let upiId = '';
+                if (decodedText.includes('@')) {
+                    upiId = decodedText.split('@')[0] + '@' + decodedText.split('@')[1].split('&')[0];
+                } else {
+                    // Try to extract from UPI URL
+                    const paMatch = decodedText.match(/pa=([^&]*)/);
+                    if (paMatch && paMatch[1]) {
+                        upiId = paMatch[1];
+                    }
+                }
+                
+                if (upiId) {
+                    document.getElementById('upiId').value = upiId;
+                    showToast('UPI ID scanned successfully!');
+                } else {
+                    showToast('Invalid UPI QR code');
+                }
+            } else {
+                showToast('Invalid QR code. Please scan a UPI payment QR code.');
+            }
+        }
+
+        // Show payment modal
+        function showPaymentModal(title, paymentType) {
+            paymentTitle.textContent = title;
+            paymentModal.style.display = 'flex';
+            
+            // Clear previous form
+            paymentForm.innerHTML = '';
+            
+            if (paymentType === 'upi') {
+                // Calculate total amount
+                let subtotalAmount = 0;
+                cart.forEach(item => {
+                    subtotalAmount += parseInt(item.price.replace('₹', '')) * item.quantity;
+                });
+                const deliveryFeeAmount = 50;
+                const taxAmount = Math.round(subtotalAmount * 0.05);
+                const totalAmount = subtotalAmount + deliveryFeeAmount + taxAmount;
+                
+                paymentForm.innerHTML = `
+                    <div class="upi-payment-container">
+                        <h3>Scan & Pay with UPI</h3>
+                        <p>Total Amount: <strong>₹${totalAmount}</strong></p>
+                        
+                        <div class="qr-code-container">
+                            <canvas id="upi-qr-code"></canvas>
+                        </div>
+                        
+                        <div class="upi-details">
+                            <p>UPI ID: <span class="upi-id">grillnchill@ybl</span></p>
+                            <p>Payee Name: Grill N Chill</p>
+                            <p>Amount: ₹${totalAmount}</p>
+                        </div>
+                        
+                        <div class="payment-instructions">
+                            <h4>Payment Instructions:</h4>
+                            <ol>
+                                <li>Open any UPI payment app (Google Pay, PhonePe, Paytm, etc.)</li>
+                                <li>Scan the QR code above</li>
+                                <li>Enter the amount: ₹${totalAmount}</li>
+                                <li>Complete the payment</li>
+                                <li>Click "I have paid" button below</li>
+                            </ol>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <button class="scanner-btn" id="scanQR" style="width: 100%; margin-bottom: 15px;">
+                                <i class="fas fa-qrcode"></i> Scan QR Code
+                            </button>
+                            <button class="payment-submit" id="confirmUPIPayment">I have paid</button>
+                        </div>
+                    </div>
+                `;
+                
+                // Generate UPI QR code
+                const upiString = `upi://pay?pa=grillnchill@ybl&pn=Grill%20N%20Chill&am=${totalAmount}&cu=INR&tn=Payment%20for%20Order`;
+                
+                // Generate QR code
+                const canvas = document.getElementById('upi-qr-code');
+                QRCode.toCanvas(canvas, upiString, function (error) {
+                    if (error) {
+                        console.error(error);
+                        showToast('Error generating QR code');
+                    } else {
+                        console.log('QR code generated successfully');
+                    }
+                });
+                
+                // Add event listeners
+                document.getElementById('scanQR').addEventListener('click', function() {
+                    closePaymentModal();
+                    showScannerModal();
+                });
+                
+                document.getElementById('confirmUPIPayment').addEventListener('click', function() {
+                    // Simulate payment verification
+                    showToast('Verifying payment...');
+                    
+                    setTimeout(() => {
+                        closePaymentModal();
+                        showToast('Payment verified successfully!');
+                        // Now place the order
+                        placeOrder();
+                    }, 2000);
+                });
+            } else if (paymentType === 'card') {
+                paymentForm.innerHTML = `
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" class="payment-input" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiryDate">Expiry Date</label>
+                            <input type="text" id="expiryDate" class="payment-input" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" class="payment-input" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardName">Name on Card</label>
+                        <input type="text" id="cardName" class="payment-input" placeholder="John Doe" required>
+                    </div>
+                    <button class="payment-submit" id="confirmCardPayment">Confirm Payment</button>
+                `;
+                
+                // Format card number input
+                document.getElementById('cardNumber').addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+                    e.target.value = formattedValue;
+                });
+                
+                // Format expiry date input
+                document.getElementById('expiryDate').addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                    if (value.length >= 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    e.target.value = value;
+                });
+                
+                // Add event listener for confirm button
+                document.getElementById('confirmCardPayment').addEventListener('click', function() {
+                    const cardNumber = document.getElementById('cardNumber').value;
+                    const expiryDate = document.getElementById('expiryDate').value;
+                    const cvv = document.getElementById('cvv').value;
+                    const cardName = document.getElementById('cardName').value;
+                    
+                    if (cardNumber && expiryDate && cvv && cardName) {
+                        closePaymentModal();
+                        showToast('Card payment confirmed!');
+                        // Now place the order
+                        placeOrder();
+                    } else {
+                        showToast('Please fill all card details');
+                    }
+                });
+            }
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            paymentModal.style.display = 'none';
+        }
+
+        // Update order tracking
+        function updateOrderTracking(step) {
+            // Reset all steps
+            [step1, step2, step3, step4, step5].forEach(step => {
+                step.classList.remove('active', 'completed');
+                step.style.background = 'rgba(255, 255, 255, 0.1)';
+            });
+            
+            // Set active and completed steps
+            for (let i = 1; i <= 5; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                if (i < step) {
+                    stepElement.classList.add('completed');
+                    stepElement.style.background = '#27ae60';
+                } else if (i === step) {
+                    stepElement.classList.add('active');
+                    stepElement.style.background = '#e74c3c';
+                }
+            }
+        }
+
+        // Place order - UPDATED VERSION
+        function placeOrder() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            
+            // Disable button to prevent multiple submissions
+            placeOrderBtn.disabled = true;
+            placeOrderBtn.innerHTML = '<span class="spinner"></span> Processing...';
+            
+            // Get form data
+            const formData = new FormData(checkoutForm);
+            
+            // Generate order ID
+            orderId = 'ORD-' + Date.now();
+            
+            // Calculate totals
+            let subtotalAmount = 0;
+            cart.forEach(item => {
+                subtotalAmount += parseInt(item.price.replace('₹', '')) * item.quantity;
+            });
+            const deliveryFeeAmount = 50;
+            const taxAmount = Math.round(subtotalAmount * 0.05);
+            const totalAmount = subtotalAmount + deliveryFeeAmount + taxAmount;
+            
+            const orderData = {
+                id: orderId,
+                items: cart,
+                customer: {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    address: formData.get('address')
+                },
+                orderNotes: formData.get('orderNotes'),
+                paymentMethod: selectedPaymentMethod,
+                subtotal: `₹${subtotalAmount}`,
+                deliveryFee: `₹${deliveryFeeAmount}`,
+                tax: `₹${taxAmount}`,
+                total: `₹${totalAmount}`,
+                orderDate: new Date().toISOString(),
+                status: 2, // Order placed (pending)
+                estimatedDelivery: new Date(Date.now() + 45 * 60000).toISOString(), // 45 minutes from now
+                rated: false // Add this field for rating tracking
+            };
+            
+            // Save order to localStorage
+            const orders = JSON.parse(localStorage.getItem('grillnchill_orders') || '[]');
+            orders.push(orderData);
+            localStorage.setItem('grillnchill_orders', JSON.stringify(orders));
+            
+            // Clear cart
+            cart = [];
+            localStorage.removeItem('grillnchill_cart');
+            
+            // Show success message
+            showToast('Order placed successfully!');
+            
+            // Update order tracking
+            updateOrderTracking(2);
+            
+            // Wait 2 seconds then redirect to My Orders page
+            setTimeout(() => {
+                window.location.href = 'My Orders.html';
+            }, 2000);
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
